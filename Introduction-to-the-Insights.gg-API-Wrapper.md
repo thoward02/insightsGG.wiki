@@ -1,11 +1,11 @@
 # The API Wrapper
-This is an API Wrapper, designed to give optimal access to everything that insights has to offer *within reason of course*. Which in layman's terms: Think of insights as a big mansion, and that this API Wrapper is a door. You will use this door to walk into the big building yourself, thus allowing you to pick and choose what you get from insights. 
+This is an API Wrapper, designed to give optimal access to everything that insights has to offer *within reason of course*. Which in layman's terms: Think of insights as a big mansion, and that this API Wrapper is a door. You will use this door to walk into the big building yourself, thus allowing you to pick and choose what you get from insights.
 <br />  
-The API Wrapper is a reversed engineered product of the insights.gg website, that is still in development big time, so keep that in mind if you start seeing errors, as something may have changed and I may have not seen it. 
+The API Wrapper is a reversed engineered product of the insights.gg website, that is still in development big time, so keep that in mind if you start seeing errors, as something may have changed and I may have not seen it.
 <br />
 Now `App.py` is the main library file that contains everything you need to know about the API Wrapper. It is the core client that is called to, in order to connect to insights services. The file holds **heavy** documentation on each function, so you should be able understand what each function does with a quick read through
 <br />
-That being said, I will go ahead and layout the background of this wrapper so that you may better understand why and how it is being written, in hopes that it will help you better understand the process. However, if you ever have questions my contact info is in the README.MD and I'd be more than happy to help you out. 
+That being said, I will go ahead and layout the background of this wrapper so that you may better understand why and how it is being written, in hopes that it will help you better understand the process. However, if you ever have questions my contact info is in the README.MD and I'd be more than happy to help you out.
 
 ## Good news the API is pretty much done ^w^
 I've been overhauling the API this month, and it looks pretty much done. The only thing that really needs work in the `Examples` portion, but hopefully what follows will layout the ground work so you won't need to rely on that section as heavily
@@ -214,4 +214,31 @@ So looking back to our `Team` objects, there is a `VodList` list containing ever
 
 So the path basically becomes: Each team has a list of vods, and vods that are analyzed have a list of maps, and in those maps contain the analyzed data that you want. Now those maps are actually called `Matches` by Insights, but it's probably easier in your head to think about those as maps.
 
-Well actually I'm lying 
+Well actually I'm lying, the `Match` data only contains the Reference ID for that match, because storing the entire match would be absolutely overkill.
+
+
+### So how do we actually get the match data?
+I'm going to outline the rough code, then explain it
+```python
+import insightsGG
+
+#Import the library
+import insightsGG
+
+#Create the class Object
+InsightsObject = insightsGG.App()
+
+#Login
+InsightsObject.Login("Username", "Password")
+
+#Setup my team
+TeamName  = "MyTeam"
+
+#Fetch MatchId
+MatchId = InsightsObject.Teams[TeamName]["VodList"][0]["latestAnalysis"]["result"]["matches"][0]
+
+Data    = InsightsObject.GrabAnalytics([MatchId])
+```
+We first fetch that MatchId by going into the Wrapper Client, looking at the team saved in the variable `TeamName`, selecting the first vod in that list, then we look at the result of the latest analysis, and grab the first item within the matches section. We then pass it on to the API Wrapper Method `GrabAnalytics`, which finally fetches the stats related to that `Match` and saves it within the `Data` variable.
+<br />
+Now for an explanation as to what the data looks like check the [next page in the wiki](https://github.com/thoward02/insightsGG/wiki/Match-Statistics), but with what's given I'm sure you understand how to build upon these ideas to work through insights.  
