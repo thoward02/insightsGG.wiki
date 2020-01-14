@@ -1,5 +1,5 @@
 # The API Wrapper
-This is a API Wrapper, designed to give optimal access to everything that insights has to offer *within reason of course*. Which in layman's terms: Think of insights as a big mansion, and that this API Wrapper is a door. You will use this door to walk into the big building yourself, thus allowing you to pick and choose what you get from insights. 
+This is an API Wrapper, designed to give optimal access to everything that insights has to offer *within reason of course*. Which in layman's terms: Think of insights as a big mansion, and that this API Wrapper is a door. You will use this door to walk into the big building yourself, thus allowing you to pick and choose what you get from insights. 
 <br />  
 The API Wrapper is a reversed engineered product of the insights.gg website, that is still in development big time, so keep that in mind if you start seeing errors, as something may have changed and I may have not seen it. 
 <br />
