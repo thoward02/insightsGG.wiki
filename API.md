@@ -6,8 +6,20 @@ That being said I'll go ahead and lay out some specifics as of right now, in cas
 I've been overhauling the API this month, and it looks pretty much done. The only thing that really needs work in the `Examples` portion, but if you can understand `App.py` we can just ggs go next until I can write out the examples portion.
 
 # How the API works
+The API is called to fairly simply like so
+
+```python
+#Import the library
+import insightsGG
+
+#Create the class Object
+InsightsObject = insightsGG.App()
+```
+First we import the library, then we initialize the wrapper client and save it to the `InsightsObject` variable for later use, but before we can get into later use we must first login...
+<br />
+**Note:** *Any time I reference the idea of a client within this piece, understand that I'm referring to the subclass "App" that comes from the wrapper. It is essentially a client.*
+
 ## Connecting with insights.gg
-Insights follows your typical REST API structure, meaning that all we need to do is make HTTPS post request to various URLs in order to get the data we need. All of this was written by *"reverse engineering"* the website, so all of the post requests remain identical to how the normal client makes them as well.
 
 ### Login
 Logging in is a simple POST request to `https://insights.gg/oauth/token`, containing the data
@@ -25,10 +37,28 @@ If the username and password were both correct, the site will then return a bear
   "access_token" : "YOURINSIGHTSKEY"
 }
 ```
-The access token is how you'll make requests to insights.gg so if you're not following my API, ensure you save that globally, for you'll need it to authenticate every request you make.
 
+**Note:** *The access token is how you'll make requests to insights.gg so if you're not following my API Wrapper, ensure you save that globally, for you'll need it to authenticate every request you make.*
+<br />
+However if you are using the Insights.gg python wrapper, this is taken care of during the `Login(Username, Password)` function, and the token is saved in the `Token` variable inside of the Client object. Logging in is done as follows:
+```python
+import insightsGG
 
-Thankfully this is all taken care of in `App.py` during the `Login(Username, Password)` function, and the token is saved in the `Token` variable inside of `App`. The login function then takes that token and then requests for your user information, which is stored in `User` inside of `App` in the following json format:
+#Import the library
+import insightsGG
+
+#Create the class Object
+InsightsObject = insightsGG.App()
+
+#Login
+InsightsObject.Login("Username", "Password")
+
+#Print out token to prove we're logged in
+print(InsightsObject.Token)
+```
+
+The login function then takes that token and then requests for your user information, which is stored in `User` inside of wrapper client in the following json format:
+
 ```json
 {
   "id": "USERID",
@@ -43,7 +73,7 @@ Thankfully this is all taken care of in `App.py` during the `Login(Username, Pas
 }
 ```
 Most of the variables are pretty self explanatory, apart from the last 4. Verified implies user has verified their email address, whitelisted implies ?? (*note double check with insights dev as to what this means lol*), marketing and updates are both flags on whether a user will be emailed about insights updates // additions.
-After storing the user information, the API then grabs a list of the users teams, and stores them in `Teams`, in the json format:
+After storing the user information, the API then grabs a list of the users teams, and stores them in the client wrapper under the variable `Teams`, in the json format:
 ```json
 {
   "Team_Name": {
@@ -106,9 +136,75 @@ After storing the user information, the API then grabs a list of the users teams
 ```
 So yeah that's a lot of data **per team**, and that's trimmed down. An example request of some teams can be upwards 100kb depending on how many vods are stored, length of vods etc etc. Now you're probably wondering why the server would return all that data right? Well insights.gg uses GraphQL for their front end system, which means the server only returns what the user asks for. If you've never heard of GraphQL, take a moment to look it up, it's a super neat system.
 That being said, we got all that data because we requested all of it, which is a critical flaw of this API system as of right now, for there's no current way to edit the API requests to only grab specific data, like just the team ids, or what have you. This is due to my lack of knowledge on GraphQL, however I'm working hard to learn how GraphQL works so please bear with me.
+<br />
 Essentially I've just copied how the client makes request, thus we get all of the data the client needs, including all the rubbish. It's like learning how to write, only by copying other people's writing. Sure you can technically write, but you can't write your own thoughts, only a mesh of other people's words.
-
+<br />
 After grabbing the team name list, the API then goes back and writes over the "VodList" dict with a list of all the videos within a team, this way we don't have to make extra requests later on, which is shown in the example above as well. Then the API is done officially logging in.
+<br />
+Once you're logged in, you can run through the list of teams like so:
+```python
+import insightsGG
 
-### Working with the data
-So I'll keep it short and brief, what you care about is the `GeneratedOverwatchMatch` that comes from the `AppObject.Teams["TeamName"].VodList[VodNumber].latestAnalysis.result`.
+#Import the library
+import insightsGG
+
+#Create the class Object
+InsightsObject = insightsGG.App()
+
+#Login
+InsightsObject.Login("Username", "Password")
+
+#List each team name this account has access too
+for Teams in InsightsObject.Teams:
+  print(Teams)
+
+```
+
+## Insights Beta
+Now if you're here reading this it's probably because you'd like to fetch the raw analysis data that the Insights Client receives, so I'll show how to get that here.
+
+### How insights works
+Now if you look above you'll notice that the `TeamObjects` within the wrapper are setup as so:
+```
+--> Team object
+  |
+  |->VodList
+    |
+    |->Vod Object
+      |
+      |->latestAnalysis Object
+        |
+        |-> Result Object
+          |
+          |-> List of Matches
+```
+The reason the objects are setup like this, is to allow for quick access to the analyzed vod data from insights. In order to fully explain how to fetch the analyzed stats, it'll be best if I explain how insights works.
+<br />*Now most of this is theory, so don't take it as a fact*<br />
+When you click `Analyze` on a vod Insights downloads the vod, then does a run through to find where each map starts and ends and then splits the vod into sections based on those maps. So a vod like this
+```
++--------+
+|  VOD   |
++--------+
+```
+Becomes
+```
++--------+--------+--------+
+| Map 1  | Map 2  | Map 3  |
++--------+--------+--------+
+```
+Then the raw data is pulled from each map and saved into `match` objects like so
+```python
+List_Of_Matches = []
+
+for(MapId in Vod):
+  Map = Vod[MapId]
+  AnalzyedMap = AnalyzeMap(Map)
+
+  List_Of_Matches.append(AnalyzedMap)
+
+return List_Of_Matches
+```
+<br />
+So looking back to our `Team` objects, there is a `VodList` list containing every Vod belonging to that team, and in each vod the `latestAnalysis` variable exists. If you've requested and completed an analysis on vod, it will have a sub list called `Results` which contains a list of fully analyzed maps within the vod.
+<br />
+So the path basically becomes: Each team has a list of vods, and vods that are analyzed have a list of maps, and in those maps contain the analyzed data that you want. Now those maps are actually called `Matches` by Insights, but it's probably easier in your head to think about those as maps.
