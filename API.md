@@ -1,9 +1,9 @@
 # The API
-The api is a reversed engineered product of the insights.gg website, that is still in development big time. `App.py` is the main library file, and contains everything you need to know about the API. If you understand python this shouldn't be too hard to understand.
+The api is a reversed engineered product of the insights.gg website, that is still in development big time. `App.py` is the main library file, and contains everything you need to know about the API. The file holds **heavy** documentation on each function, so you should be able to get a feel for the library.
+That being said I'll go ahead and lay out some specifics as of right now, in case you can't quite follow along in the file, or are new to python.
 
-That being said I'll go ahead and lay out some specifics as of right now.
-## Oh dear god it's written awfully
-So this current version was written in about 18 hours, give or take 4 hours, so go easy on me. I wrote fast and sloppy in order to get out a basic version **that's useable**. At this moment you can get all of the data you want out of insights using the API, thus it's technically finished. That being said, I plan on fixing all the messy code, and making things easier on you. As of right now everything is stored in one file, and is not documented as well as it needs to be, so don't fret I will be updating things C:
+## Good news the API is pretty much done owo
+I've been overhauling the API this month, and it looks pretty much done. The only thing that really needs work in the `Examples` portion, but if you can understand `App.py` we can just ggs go next until I can write out the examples portion.
 
 # How the API works
 ## Connecting with insights.gg
@@ -22,7 +22,7 @@ If the username and password were both correct, the site will then return a bear
 {
   "token_type"   : "Bearer",
   "expires_in"   : -1,
-  "access_token" : "key"
+  "access_token" : "YOURINSIGHTSKEY"
 }
 ```
 The access token is how you'll make requests to insights.gg so if you're not following my API, ensure you save that globally, for you'll need it to authenticate every request you make.
@@ -50,55 +50,57 @@ After storing the user information, the API then grabs a list of the users teams
     "id": "Team_Id",
     "description": "This is where your team description is",
     "owner": "TeamOwner",
-    "VodList": {
-      "VodName": {
-        "id": "VodId",
-        "created": "2019-10-24T19:24:03.833853Z",
-        "filesize": 0,
-        "name": "VodName",
-        "streamUrl": "A Link to the stored video",
-        "remoteUrl": "A link to the outside video",
-        "error": null,
-        "thumbnail": "Video thumbnail",
-        "progress": {
-          "current": 1,
-          "rate": 0,
-          "total": 1
-        },
-        "uploaded": "True",
-        "tags": [
-          "TagIds"
-        ],
-        "duration": 7716.408,
-        "comments": "True",
-        "public": "True",
-        "owner": {
-          "id": "OwnerId",
-          "name": "TeamName",
-          "picture": "TeamPicture"
-        },
-        "userMetadata": [],
-        "latestAnalysis": {
-          "id": "AnalysisId",
-          "type": "OVERWATCH",
-          "created": "2019-11-08T00:44:27.632394Z",
-          "completed": "2019-11-08T00:51:25.03306Z",
+    "VodList": [
+      {
+        "VodName": {
+          "id": "VodId",
+          "created": "2019-10-24T19:24:03.833853Z",
+          "filesize": 0,
+          "name": "VodName",
+          "streamUrl": "A Link to the stored video",
+          "remoteUrl": "A link to the outside video",
+          "error": null,
+          "thumbnail": "Video thumbnail",
           "progress": {
             "current": 1,
             "rate": 0,
-            "total": 1,
-            "__typename": "Progress"
+            "total": 1
           },
-          "result": {
-            "matches": [
-              {
-                "id": "MatchId"
-              }
-            ]
+          "uploaded": "True",
+          "tags": [
+            "TagIds"
+          ],
+          "duration": 7716.408,
+          "comments": "True",
+          "public": "True",
+          "owner": {
+            "id": "OwnerId",
+            "name": "TeamName",
+            "picture": "TeamPicture"
+          },
+          "userMetadata": [],
+          "latestAnalysis": {
+            "id": "AnalysisId",
+            "type": "OVERWATCH",
+            "created": "2019-11-08T00:44:27.632394Z",
+            "completed": "2019-11-08T00:51:25.03306Z",
+            "progress": {
+              "current": 1,
+              "rate": 0,
+              "total": 1,
+              "__typename": "Progress"
+            },
+            "result": {
+              "matches": [
+                {
+                  "id": "MatchId"
+                }
+              ]
+            }
           }
         }
-      },
-    }
+      }
+    ]
   }
 }
 ```
@@ -109,4 +111,4 @@ Essentially I've just copied how the client makes request, thus we get all of th
 After grabbing the team name list, the API then goes back and writes over the "VodList" dict with a list of all the videos within a team, this way we don't have to make extra requests later on, which is shown in the example above as well. Then the API is done officially logging in.
 
 ### Working with the data
-PART TWO INCOMING WHEN I'VE GOT TIME
+So I'll keep it short and brief, what you care about is the `GeneratedOverwatchMatch` that comes from the `AppObject.Teams["TeamName"].VodList[VodNumber].latestAnalysis.result`.
