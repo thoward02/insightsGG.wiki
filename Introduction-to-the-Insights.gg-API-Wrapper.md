@@ -1,9 +1,14 @@
-# The API
-The api is a reversed engineered product of the insights.gg website, that is still in development big time. `App.py` is the main library file, and contains everything you need to know about the API. The file holds **heavy** documentation on each function, so you should be able to get a feel for the library.
-That being said I'll go ahead and lay out some specifics as of right now, in case you can't quite follow along in the file, or are new to python.
+# The API Wrapper
+This is a API Wrapper, designed to give optimal access to everything that insights has to offer *within reason of course*. Which in layman's terms: Think of insights as a big mansion, and that this API Wrapper is a door. You will use this door to walk into the big building yourself, thus allowing you to pick and choose what you get from insights. 
+<br />  
+The API Wrapper is a reversed engineered product of the insights.gg website, that is still in development big time, so keep that in mind if you start seeing errors, as something may have changed and I may have not seen it. 
+<br />
+Now `App.py` is the main library file that contains everything you need to know about the API Wrapper. It is the core client that is called to, in order to connect to insights services. The file holds **heavy** documentation on each function, so you should be able understand what each function does with a quick read through
+<br />
+That being said, I will go ahead and layout the background of this wrapper so that you may better understand why and how it is being written, in hopes that it will help you better understand the process. However, if you ever have questions my contact info is in the README.MD and I'd be more than happy to help you out. 
 
-## Good news the API is pretty much done owo
-I've been overhauling the API this month, and it looks pretty much done. The only thing that really needs work in the `Examples` portion, but if you can understand `App.py` we can just ggs go next until I can write out the examples portion.
+## Good news the API is pretty much done ^w^
+I've been overhauling the API this month, and it looks pretty much done. The only thing that really needs work in the `Examples` portion, but hopefully what follows will layout the ground work so you won't need to rely on that section as heavily
 
 # How the API works
 The API is called to fairly simply like so
@@ -12,12 +17,12 @@ The API is called to fairly simply like so
 #Import the library
 import insightsGG
 
-#Create the class Object
+#Create the Client Object
 InsightsObject = insightsGG.App()
 ```
 First we import the library, then we initialize the wrapper client and save it to the `InsightsObject` variable for later use, but before we can get into later use we must first login...
 <br />
-**Note:** *Any time I reference the idea of a client within this piece, understand that I'm referring to the subclass "App" that comes from the wrapper. It is essentially a client.*
+**Note:** *Any time I reference the idea of a client, or wrapper client within this piece, understand that I'm referring to, is the subclass "App" that comes from the imported library. It is essentially a client, as it is where all of the requests to insights.gg are made.*
 
 ## Connecting with insights.gg
 
@@ -40,7 +45,7 @@ If the username and password were both correct, the site will then return a bear
 
 **Note:** *The access token is how you'll make requests to insights.gg so if you're not following my API Wrapper, ensure you save that globally, for you'll need it to authenticate every request you make.*
 <br />
-However if you are using the Insights.gg python wrapper, this is taken care of during the `Login(Username, Password)` function, and the token is saved in the `Token` variable inside of the Client object. Logging in is done as follows:
+However if you are using the Insights.gg Python Wrapper, this is taken care of during the `Login(Username, Password)` function, and the token is saved in the `Token` variable inside of the Client object. Logging in is done as follows:
 ```python
 import insightsGG
 
