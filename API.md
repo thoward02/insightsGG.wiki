@@ -180,7 +180,7 @@ Now if you look above you'll notice that the `TeamObjects` within the wrapper ar
 ```
 The reason the objects are setup like this, is to allow for quick access to the analyzed vod data from insights. In order to fully explain how to fetch the analyzed stats, it'll be best if I explain how insights works.
 <br />*Now most of this is theory, so don't take it as a fact*<br />
-When you click `Analyze` on a vod Insights downloads the vod, then does a run through to find where each map starts and ends and then splits the vod into sections based on those maps. So a vod like this
+When you click `Analyze` on a vod, Insights downloads the vod and then does a run through to find where each map starts and ends, then splits the vod into sections based on those maps. So a vod like this
 ```
 +--------+
 |  VOD   |
@@ -204,7 +204,7 @@ for(MapId in Vod):
 
 return List_Of_Matches
 ```
-<br />
+
 So looking back to our `Team` objects, there is a `VodList` list containing every Vod belonging to that team, and in each vod the `latestAnalysis` variable exists. If you've requested and completed an analysis on vod, it will have a sub list called `Results` which contains a list of fully analyzed maps within the vod.
-<br />
+
 So the path basically becomes: Each team has a list of vods, and vods that are analyzed have a list of maps, and in those maps contain the analyzed data that you want. Now those maps are actually called `Matches` by Insights, but it's probably easier in your head to think about those as maps.
