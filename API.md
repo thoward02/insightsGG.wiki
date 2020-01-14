@@ -205,6 +205,8 @@ for(MapId in Vod):
 return List_Of_Matches
 ```
 
-So looking back to our `Team` objects, there is a `VodList` list containing every Vod belonging to that team, and in each vod the `latestAnalysis` variable exists. If you've requested and completed an analysis on vod, it will have a sub list called `Results` which contains a list of fully analyzed maps within the vod.
+So looking back to our `Team` objects, there is a `VodList` list containing every Vod belonging to that team, and in each vod the `latestAnalysis` variable exists. If you've requested and completed an analysis on vod, it will have a sub list called `Matches` within the object `Results` which contains a list of fully analyzed maps within the vod.
 
 So the path basically becomes: Each team has a list of vods, and vods that are analyzed have a list of maps, and in those maps contain the analyzed data that you want. Now those maps are actually called `Matches` by Insights, but it's probably easier in your head to think about those as maps.
+
+Well actually I'm lying 
