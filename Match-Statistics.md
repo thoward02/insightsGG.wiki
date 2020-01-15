@@ -465,7 +465,7 @@ Here I'll attempt to define all of the dicts, so you'll understand what each pie
 
 ## Matches
 > Type : List
-> \nDefinition : This will contain every Match that you requested within the `InsightsObject.GrabAnalytics()` function.  
+  Definition : This will contain every Match that you requested within the `InsightsObject.GrabAnalytics()` function.  
 
 ## Matches[0]["__typename"]
 > Type : String
