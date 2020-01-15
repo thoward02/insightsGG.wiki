@@ -1,6 +1,7 @@
 # What Match statistics look like
 **NOTE: It is highly recommended that you copy and paste this text into a text editor that allows for collapsible code, so you're not overwhelmed by the data.**
-
+<br />
+As well as that big thanks to Steve and Denning from Insights who really helped me understand how their system works, and what in the nine hells some of this means.
 ## An Heavily shortened Version of the match statistics
 ```json
 {
@@ -464,45 +465,81 @@ Here I'll attempt to define all of the dicts, so you'll understand what each pie
 *Note 2: I'll be refering to these how you would in a normal coding situation, so please ensure you understand how these are written before you go copying and pasting things into your code <3*
 
 ## Matches
-> Type : List
-  Definition : This will contain every Match that you requested within the `InsightsObject.GrabAnalytics()` function.  
+**Type** -  List
+**Definition** -  This will contain every Match that you requested within the `InsightsObject.GrabAnalytics()` function.  
 
 ## Matches[0]["__typename"]
-> Type : String
-> Definition : This just tells you what type of object this is, in this case it being a `GeneratedOverwatchMatch` object
+**Type** -  String
+**Definition** -  This just tells you what type of object this is, in this case it being a `GeneratedOverwatchMatch` object
 
 ## Matches[0]["id"]
-> Type : string
-> Definition : This is the Id of the match that you requested.
+**Type** -  string
+**Definition** -  This is the Id of the match that you requested.
 
 ## Matches[0]["created"]
-> Type : string
-> Definition : This is the date / time of the analysis creation.
+**Type** -  string
+**Definition** -  This is the date / time of the analysis creation.
 
 ## Matches[0]["owner"]
-> Type : Team Object
-> Definition : This is an object that will inform you from which team this Match came from.
+**Type** -  Team Object
+**Definition** -  This is an object that will inform you from which team this Match came from.
 
 ## Matches[0]["owner"]["__typename"]
-> Type : string
-> Definition : This just tells you what type it is, in this case it being a  `Team` object
+**Type** -  string
+**Definition** -  This just tells you what type it is, in this case it being a  `Team` object
 
 ## Matches[0]["owner"]["id"]
-> Type : string
-> Definition : This is the ID of the team that owns this vod.
+**Type** -  string
+**Definition** -  This is the ID of the team that owns this vod.
 
 ## Matches[0]["owner"]["name"]
-> Type : string
-> Definition : This is the name of the team that owns this vod.
+**Type** -  string
+**Definition** -  This is the name of the team that owns this vod.
 
 ## Matches[0]["owner"]["picture"]
-> Type : string
-> Definition : This is the profile picture of the team that owns this vod
+**Type** -  string
+**Definition** -  This is the profile picture of the team that owns this vod
 
 ## Match[0]["name"]
-> Type : string
-> Definition : This is the name of the match
+**Type** -  string
+**Definition** -  This is the name of the match
 
 ## Match[0]["userMetadata"]
-> Type : List
-> Definition : ????????????????????????? Ask insight devs
+**Type** -  List
+**Definition** -  ????????????????????????? Ask insight devs
+
+## Match[0]["gvideo"]
+**Type** - `Video` Object
+**Definition** - Contains information pertaining to the insights video that the match came from
+
+## Match[0]["gvideo"]["__typename"]
+**Type** - string
+**Definition** - This just tells you what type it is, in this case it being a  `Video` object
+
+## Match[0]["gvideo"]["id"]
+**Type** - string
+**Definition** - This is the ID of the insights video from which the map came from
+
+## Match[0]["Analysis"]
+**Type** - Analysis Object
+**Definition** - Contains information pertaining to the analysis object from which the Match came from
+
+## Match[0]["Analysis"]["__typename"]
+**Type** - string
+**Definition** - This just tells you what type it is, in this case it being a  `Analysis` object
+
+## Match[0]["Analysis"]["id"]
+**Type** - string
+**Definition** - This is the ID of the Analysis object from which the Match came from
+
+Match[0]["gstartTime"]
+**Type** - Int
+**Definition** - This is the time in seconds that the Match starts within the Insights Video that the Match originates from
+
+Match[0]["gendTime"]
+**Type** - Int
+**Definition** - This is the time in seconds that the Match ends within the Insights Video that the Match originates from
+
+Match[0]["Data"]
+**Type** - Object (*Not really told what specific insights object this is?*)
+**Definition** - This is an object that contains the actual statistics scraped from a Match by the Insights system
