@@ -1,5 +1,5 @@
 # What Match statistics look like
-**NOTE: It is highly recommended that you copy and paste the statistic example below into a text editor that allows for collapsible code, so you're not overwhelmed by the data.**
+**NOTE: It is highly recommended that you copy and paste the statistic example below Into a text editor that allows for collapsible code, so you're not overwhelmed by the data.**
 <br />
 As well as that big thanks to Steve and Denning from Insights who really helped me understand how their system works, and what in the nine hells some of this means.
 ## A Heavily shortened Version of the match statistics
@@ -463,7 +463,7 @@ Here I'll attempt to define all of the dicts, so you'll understand what each pie
 <br />
 *Note 1: It may help to Ctrl + F to find specific dicts*
 <br />
-*Note 2: I'll be referring to these how you would in a normal coding situation, so please ensure you understand how these are written before you go copying and pasting things into your code <3*
+*Note 2: I'll be referring to these how you would in a normal coding situation, so please ensure you understand how these are written before you go copying and pasting things Into your code <3*
 
 ## Matches
 **Type** -  List
@@ -560,7 +560,165 @@ Here I'll attempt to define all of the dicts, so you'll understand what each pie
 <br />
 **Definition** - This is the time in seconds that the Match ends within the Insights Video that the Match originates from
 
-## Match[0]["Data"]
+## Match[0]["data"]
 **Type** - Object (*Not really told what specific insights object this is?*)
 <br />
 **Definition** - This is an object that contains the actual statistics scraped from a Match by the Insights system
+
+
+## Match[0][“data”][“deaths”]
+**Type** - List
+<br />
+**Definition** - This is a list of **every** death that happened within the Match, ordered by time of occurrence. 
+
+## Match[0][“data”][“deaths”][0]
+**Type** - Object
+<br />
+**Definition** - This is a death object, that contains information about a specific death that happened within the match 
+
+## Match[0][“data”][“deaths”][0][“index”]
+**Type** - Int
+<br />
+**Definition** - This is an Identifier for the player that died, and refers to their position on the Top Ult Board that a spectator sees when spectating a Overwatch Custom Match. The identifiers start at 0, which is the leftmost player, and stops at 11, which is the right most player on the Board. 
+
+## Match[0][“data”][“deaths”][0][“start_time”]
+**Type** - Int
+<br />
+**Definition** - This is the time in which the player was actually killed, or when the program first recognized that the death popped up in the kill feed. 
+
+## Match[0][“data”][“deaths”][0][“end_time”]
+**Type** - Int
+<br />
+**Definition** - This is the time in which the player death disappeared from the kill feed. 
+
+## Match[0][“data”][“end_time”]
+**Type** - Int
+<br />
+**Definition** - This is the time in seconds in which the Match ended
+
+## Match[0][“data”][“final_left_score”]
+**Type** - Int
+<br />
+**Definition** - This is the final score of whichever team was on the Reft. 
+
+## Match[0][“data”][“final_right_score”]
+**Type** - Int
+<br />
+**Definition** - This is the final score of whichever team was on the Right. 
+
+## Match[0][“data”][“gamemode”]
+**Type** - String
+<br />
+**Definition** - This is the gamemode being played within this match. 
+
+## Match[0][“data”][“kills”]
+**Type** - List
+<br />
+**Definition** - This is a list of Kills that occurred during the match, ordered by time of occurance.  
+
+## Match[0][“data”][“kills”][0]
+**Type** - Object
+<br />
+**Definition** - This is a Kill Object that stores information that pertains to a kill that happened within the map. 
+
+## Match[0][“data”][“kills”][0][“start_time”]
+**Type** - Int
+<br />
+**Definition** - This is the time in seconds in which the Kill popped into the kill feed. 
+
+## Match[0][“data”][“kills”][0][“killer”]
+**Type** - Object
+<br />
+**Definition** - This is a killer object that contains information pertaining to the killer within a Kill Object
+
+## Match[0][“data”][“kills”][0][“killer”][“hero”]
+**Type** - String
+<br />
+**Definition** - This is the hero who did the killing within a Kill Object
+
+## Match[0][“data”][“kills”][0][“killer”][“color”]
+**Type** - String
+<br />
+**Definition** - This is a team in which the killer was on 
+
+## Match[0][“data”][“kills”][0][“killee”]
+**Type** - Object
+<br />
+**Definition** - This is a killee object that contains information pertaining to the hero who was killed within a Kill Object
+
+## Match[0][“data”][“kills”][0][“killee”][“hero”]
+**Type** - String
+<br />
+**Definition** - This is the hero who got killed within a Kill Object
+
+## Match[0][“data”][“kills”][0][“killee”][“color”]
+**Type** - String
+<br />
+**Definition** - This is a team in which the killee was on 
+
+## Match[0][“data”][“left_score”]
+**Type** - List 
+<br />
+**Definition** - This is a list of score objects pertaining to the left hand score info. To be quite honest I’ve not played with it enough to understand this section of data.
+
+## Match[0][“data”][“left_score”][0]
+**Type** - Object
+<br />
+**Definition** - This is a score object that contains info to a score change event during left side control. 
+ 
+## Match[0][“data”][“left_score”][0][“start_time”]
+**Type** - Int
+<br />
+**Definition** - Time of event 
+
+## Match[0][“data”][“left_score”][0][“value”]
+**Type** - Int
+<br />
+**Definition** - Value of score change
+
+## Match[0][“data”][“map”]
+**Type** - String
+<br />
+**Definition** - The map being played. 
+
+## Match[0][“data”][“map_confidence”]
+**Type** - Double
+<br />
+**Definition** - The confidence that the system got the map right. It’s a percent divided by 10, for example `0.38675213675213677` is a confidence score of 38%. The higher the number the better.
+
+## Match[0][“data”][“non_teamfight_events”]
+**Type** - List
+<br />
+**Definition** - This is a list of events outside of what the system determines is a team fight. 
+
+## Match[0][“data”][“non_teamfight_events”][0]
+**Type** - Object
+<br />
+**Definition** - This is an event that occurred outside of a teamfight 
+
+## Match[0][“data”][“non_teamfight_events”][0][“event_type”]
+**Type** - String
+<br />
+**Definition** - This is the type of event that occurred.
+
+## Match[0][“data”][“non_teamfight_events”][0][“time”]
+**Type** - Double
+<br />
+**Definition** - This is the time of event that occurred in seconds.
+
+## Match[0][“data”][“non_teamfight_events”][0][“details”]
+**Type** - Object
+<br />
+**Definition** - ??? Haven’t used this section of data, so I couldn’t tell you at the moment.
+
+## Match[0][“data”][“player_ids”]
+**Type** - List
+<br />
+**Definition** - This is a list of the players that played within the parent Match. 
+
+
+
+
+
+ 
+
