@@ -204,22 +204,6 @@ As well as that big thanks to Steve and Denning from Insights who really helped 
                                     "reaper",
                                     "orisa"
                                 ]
-                            },
-                            {
-                                "index": 0,
-                                "color": "blue",
-                                "hero": "moira",
-                                "time": 224,
-                                "num_kills": 0,
-                                "kills": [],
-                                "num_teammate_deaths": 5,
-                                "teammate_deaths": [
-                                    "reaper",
-                                    "sigma",
-                                    "orisa",
-                                    "pharah",
-                                    "mercy"
-                                ]
                             }
                         ]
                     },
@@ -871,10 +855,322 @@ Here I'll attempt to define all of the dicts, so you'll understand what each pie
 ## Match[0]["data"]["stats"][0]["hero_playtimes"]
 **Type** - List
 <br />
-**Definition** - This is a list of the former stats broken down into each hero played by the hero. The name is misleading, yes.
+**Definition** - This is a list of the former stats broken down into each hero played by the player. The name is misleading, yes.
 
 
 ## Match[0]["data"]["stats"][0]["hero_playtimes"][0]
 **Type** - Object
 <br />
-**Definition** - This is a list of the former stats broken down into each hero played by the hero. The name is misleading, yes.
+**Definition** - This is a stats object that contains the previous stats broken down into each hero played by the player.
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["hero"]
+**Type** - String
+<br />
+**Definition** - The hero this stats object is about.
+
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["time_played"]
+**Type** - Double
+<br />
+**Definition** - The time the player spent playing this hero
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["kills"]
+**Type** - Int
+<br />
+**Definition** - The amount of final blows this player got on this hero.
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["deaths"]
+**Type** - Int
+<br />
+**Definition** - The amount of deaths the player got on this hero
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["suicides"]
+**Type** - Int
+<br />
+**Definition** - The amount times the player killed themselves on this hero
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["assists"]
+**Type** - Int
+<br />
+**Definition** - The amount of assists the player got on this hero
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["teamfights"]
+**Type** - Int
+<br />
+**Definition** - The amount of Teamfights this player was in
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["total_times_ult_charged"]
+**Type** - Int
+<br />
+**Definition** - The total amount of ults the player got within this Match on this Hero.
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["total_ults_used"]
+**Type** - Int
+<br />
+**Definition** - The amount of ults used on this Hero in this Match by this Player.
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["total_charge_time"]
+**Type** - Int
+<br />
+**Definition** - The total time in seconds it took for the Player to charge their ult on this hero
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["average_time_to_charge_ult"]
+**Type** - Double
+<br />
+**Definition** - The average time in seconds it took for the Player to charge their ult on this hero
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["total_ult_hold_time"]
+**Type** - Int
+<br />
+**Definition** - The total time in seconds that the player held their ult on this hero
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["average_ult_hold_time"]
+**Type** - Double
+<br />
+**Definition** - The average time in seconds that the player held their ult on this hero
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["times_resurrected"]
+**Type** - Int
+<br />
+**Definition** - The total number of times this Player was ressurrected.
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["niche"]
+**Type** - Object
+<br />
+**Definition** - An object that holds stats that don't pertain to every hero, for example above this object contains `num_ult_teammate_deaths` which matters for support players, because their ults are meant to support their teammates. You wouldn't want to see this as often during a `highnoon` or `blade`.
+
+## Match[0]["data"]["stats"][0]["hero_playtimes"][0]["abilities"]
+**Type** - Object
+<br />
+**Definition** - A stats object that contains stats relating to stats about their ability usage.
+
+## Match[0]["data"]["stats"][0]["ults"]
+**Type** - List
+<br />
+**Definition** - A list of Ult Objects that log every ult used by the Player.
+
+## Match[0]["data"]["stats"][0]["ults"][0]
+**Type** - Object
+<br />
+**Definition** - An Ult object, that holds information relating to an ult
+
+## Match[0]["data"]["stats"][0]["ults"][0]["index"]
+**Type** - Int
+<br />
+**Definition** - This is an Identifier for the player, and refers to their position on the Top Ult Board that a spectator sees when spectating a Overwatch Custom Match. The identifiers start at 0, which is the leftmost player, and stops at 11, which is the right most player on the Board.
+
+## Match[0]["data"]["stats"][0]["ults"][0]["color"]
+**Type** - Int
+<br />
+**Definition** - The team that this player was on
+
+## Match[0]["data"]["stats"][0]["ults"][0]["time"]
+**Type** - Int
+<br />
+**Definition** - The time in seconds in which this ult occured
+
+## Match[0]["data"]["stats"][0]["ults"][0]["num_kills"]
+**Type** - Int
+<br />
+**Definition** - The number of kills that this player got using this ult.
+
+## Match[0]["data"]["stats"][0]["ults"][0]["kills"]
+**Type** - List
+<br />
+**Definition** - A list of heroes killed during the ult.
+
+## Match[0]["data"]["stats"][0]["ults"][0]["num_teammate_deaths"]
+**Type** - Int
+<br />
+**Definition** - The number of teammate deaths that occurred during the teammates ult
+
+## Match[0]["data"]["stats"][0]["ults"][0]["teammate_deaths"]
+**Type** - List
+<br />
+**Definition** - A list of heroes that died on the player's team during the ult.
+
+## Match[0]["statuses"]
+**Type** - List
+<br />
+**Definition** - A list of every status effect that occurred during the game (hack, stun etc etc)
+
+## Match[0]["statuses"][0]
+**Type** - Object
+<br />
+**Definition** - A status effect object, that has info pertaining to the status.
+
+## Match[0]["statuses"][0]["start_time"]
+**Type** - Double
+<br />
+**Definition** - Start time of the status effect
+
+## Match[0]["statuses"][0]["index"]
+**Type** - Int
+<br />
+**Definition** - This is an Identifier for the player, and refers to their position on the Top Ult Board that a spectator sees when spectating a Overwatch Custom Match. The identifiers start at 0, which is the leftmost player, and stops at 11, which is the right most player on the Board.
+
+## Match[0]["statuses"][0]["color"]
+**Type** - String
+<br />
+**Definition** - The team of the status effected hero
+
+## Match[0]["statuses"][0]["status"]
+**Type** - String
+<br />
+**Definition** - The type of status effect
+
+## Match[0]["statuses"][0]["hero"]
+**Type** - String
+<br />
+**Definition** - The hero that had the status effect
+
+## Match[0]["teamfight_stats"]
+**Type** - Object
+<br />
+**Definition** - An object containing overall stats about the team fight
+
+## Match[0]["teamfight_stats"]["number_of_teamfights"]
+**Type** - Int
+<br />
+**Definition** - The number of teamfights tracked
+
+## Match[0]["teamfight_stats"]["average_blue_ults"]
+**Type** - Double
+<br />
+**Definition** - The average number of ults by the blue team
+
+## Match[0]["teamfight_stats"]["average_red_ults"]
+**Type** - Double
+<br />
+**Definition** - TThe average number of ults by the red team
+
+## Match[0]["teamfight_stats"]["average_blue_kills"]
+**Type** - Double
+<br />
+**Definition** - The average number of kills by the blue team
+
+## Match[0]["teamfight_stats"]["average_red_kills"]
+**Type** - Double
+<br />
+**Definition** - The average number of kills by the red team
+
+## Match[0]["teamfight_stats"]["average_blue_deaths"]
+**Type** - Double
+<br />
+**Definition** - The average number of deaths by the blue team
+
+## Match[0]["teamfight_stats"]["total_blue_ults"]
+**Type** - Int
+<br />
+**Definition** - The total number of blue ults
+
+## Match[0]["teamfight_stats"]["total_red_ults"]
+**Type** - Int
+<br />
+**Definition** - The total number of red ults
+
+## Match[0]["teamfight_stats"]["total_blue_kills"]
+**Type** - Int
+<br />
+**Definition** - The total number of red kills
+
+## Match[0]["teamfight_stats"]["total_red_kills"]
+**Type** - Int
+<br />
+**Definition** - The total number of red kills
+
+## Match[0]["teamfight_stats"]["total_blue_deaths"]
+**Type** - Int
+<br />
+**Definition** - The total number of blue deaths
+
+## Match[0]["teamfight_stats"]["total_red_deaths"]
+**Type** - Int
+<br />
+**Definition** - The total number of red deaths
+
+## Match[0]["teamfights"]
+**Type** - List
+<br />
+**Definition** - A list of all the teamfights within a match.
+
+## Match[0]["teamfights"][0]
+**Type** - Object
+<br />
+**Definition** - A teamfight object, that contains all the information about a team fight
+
+## Match[0]["teamfights"][0]["start_time"]
+**Type** - Int
+<br />
+**Definition** - The start time of a fight
+
+## Match[0]["teamfights"][0]["end_time"]
+**Type** - Int
+<br />
+**Definition** - The end time of a fight
+
+## Match[0]["teamfights"][0]["winner"]
+**Type** - Int
+<br />
+**Definition** - The team who won the teamfight
+
+## Match[0]["teamfights"][0]["blue_heroes"]
+**Type** - List
+<br />
+**Definition** - A list of all of the blue heroes played in this fight
+
+## Match[0]["teamfights"][0]["red_heroes"]
+**Type** - List
+<br />
+**Definition** - A list of all of the red heroes played in this fight
+
+## Match[0]["teamfights"][0]["blue_team_ults_before"]
+**Type** - List
+<br />
+**Definition** - A list of all of the ult % for the blue team before the fight
+
+## Match[0]["teamfights"][0]["blue_team_ults_before"][0]
+**Type** - Object
+<br />
+**Definition** - An ult object
+
+## Match[0]["teamfights"][0]["blue_team_ults_before"][0]["index"]
+**Type** - Int
+<br />
+**Definition** - This is an Identifier for the player, and refers to their position on the Top Ult Board that a spectator sees when spectating a Overwatch Custom Match. The identifiers start at 0, which is the leftmost player, and stops at 11, which is the right most player on the Board.
+
+## Match[0]["teamfights"][0]["blue_team_ults_before"][0]["hero"]
+**Type** - Int
+<br />
+**Definition** - The hero currently being played
+
+## Match[0]["teamfights"][0]["blue_team_ults_before"][0]["status"]
+**Type** - Int
+<br />
+**Definition** - The ult % the hero is currently at
+
+
+## Match[0]["teamfights"][0]["red_team_ults_before"]
+**Type** - List
+<br />
+**Definition** - A list of all of the ult % for the red team before the fight
+
+## Match[0]["teamfights"][0]["red_team_ults_before"][0]
+**Type** - Object
+<br />
+**Definition** - An ult object
+
+## Match[0]["teamfights"][0]["red_team_ults_before"][0]["index"]
+**Type** - Int
+<br />
+**Definition** - This is an Identifier for the player, and refers to their position on the Top Ult Board that a spectator sees when spectating a Overwatch Custom Match. The identifiers start at 0, which is the leftmost player, and stops at 11, which is the right most player on the Board.
+
+## Match[0]["teamfights"][0]["red_team_ults_before"][0]["hero"]
+**Type** - Int
+<br />
+**Definition** - The hero currently being played
+
+## Match[0]["teamfights"][0]["red_team_ults_before"][0]["status"]
+**Type** - Int
+<br />
+**Definition** - The ult % the hero is currently at
