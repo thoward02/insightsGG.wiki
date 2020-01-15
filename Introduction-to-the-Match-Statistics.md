@@ -462,7 +462,8 @@ As well as that big thanks to Steve and Denning from Insights who really helped 
 Here I'll attempt to define all of the dicts, so you'll understand what each piece of data means. As always you can contact me if you do not understand.
 <br />
 *Note 1: It may help to Ctrl + F to find specific dicts*
-*Note 2: I'll be refering to these how you would in a normal coding situation, so please ensure you understand how these are written before you go copying and pasting things into your code <3*
+<br />
+*Note 2: I'll be referring to these how you would in a normal coding situation, so please ensure you understand how these are written before you go copying and pasting things into your code <3*
 
 ## Matches
 **Type** -  List
