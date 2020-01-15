@@ -460,7 +460,8 @@
 # But what does it all mean?
 Here I'll attempt to define all of the dicts, so you'll understand what each piece of data means. As always you can contact me if you do not understand.
 <br />
-*Note: It may help to Ctrl + F to find specific dicts*
+*Note 1: It may help to Ctrl + F to find specific dicts*
+*Note 2: I'll be refering to these how you would in a normal coding situation, so please ensure you understand how these are written before you go copying and pasting things into your code <3*
 
 ## Matches
 > Type : List
@@ -468,4 +469,38 @@ Here I'll attempt to define all of the dicts, so you'll understand what each pie
 
 ## Matches[0]["__typename"]
 > Type : String
-> Definition : This just tells you what type of object this is, in this case it being a `GeneratedOverwatchMatch`
+> Definition : This just tells you what type of object this is, in this case it being a `GeneratedOverwatchMatch` object
+
+## Matches[0]["id"]
+> type : string
+> Definition : This is the Id of the match that you requested.
+
+## Matches[0]["created"]
+> type : string
+> Definition : This is the date / time of the analysis creation.
+
+## Matches[0]["owner"]
+> type : Team Object
+> Definition : This is an object that will inform you from which team this Match came from.
+
+## Matches[0]["owner"]["__typename"]
+> type : string
+> Definition : This just tells you what type it is, in this case it being a  `Team` object
+
+## Matches[0]["owner"]["id"]
+> type : string
+> Definition : This is the ID of the team that owns this vod.
+
+## Matches[0]["owner"]["name"]
+> type : string
+> Definition : This is the name of the team that owns this vod.
+
+## Matches[0]["owner"]["picture"]
+> type : string
+> Definition : This is the profile picture of the team that owns this vod
+
+## Match[0]["name"]
+> type : string
+> Definition : This is the name of the match
+
+## Match[0]["userMetadata"]
