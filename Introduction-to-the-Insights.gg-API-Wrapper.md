@@ -239,6 +239,6 @@ MatchId = InsightsObject.Teams[TeamName]["VodList"][0]["latestAnalysis"]["result
 
 Data    = InsightsObject.GrabAnalytics([MatchId])
 ```
-We first fetch that MatchId by going into the Wrapper Client, looking at the team saved in the variable `TeamName`, selecting the first vod in that list, then we look at the result of the latest analysis, and grab the first item within the matches section. We then pass it on to the API Wrapper Method `GrabAnalytics`, which finally fetches the stats related to that `Match` and saves it within the `Data` variable.
+We first fetch that MatchId by going into the Wrapper Client, looking at the team saved in the variable `TeamName`, selecting the first vod in that list, then we look at the result of the latest analysis, and grab the first item within the matches section. We then pass it on to the API Wrapper Method `GrabAnalytics`, which finally fetches the stats related to that `Match` and saves it within the `Data` variable. Do note that this function takes in a list of MatchIds, thus enabling you to fetch multiple analyses at a time.
 <br />
 Now for an explanation as to what the data looks like check the [next page in the wiki](https://github.com/thoward02/insightsGG/wiki/Match-Statistics), but with what's given I'm sure you understand how to build upon these ideas to work through insights.  

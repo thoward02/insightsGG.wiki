@@ -1,35 +1,31 @@
+# What Match statistics look like
+**NOTE: It is highly recommended that you copy and paste this text into a text editor that allows for collapsible code, so you're not overwhelmed by the data.**
+
+## An Heavily shortened Version of the match statistics
 ```json
-
-
 {
     "matches": [{
             "__typename": "GeneratedOverwatchMatch",
-            "id": "4YlktoTOoiOQ212qoLIeck",
-
+            "id": "MatchId",
             "created": "0001-01-01T00:00:00Z",
-
             "owner": {
                 "__typename": "Team",
-                "id": "3TgFASLSgVEEGepquSDe95",
-                "name": "RedtailVods",
-                "picture": "https://insightsgg.b-cdn.net/userdata/6ajrxggfp121k9vq89lvl3di91o5xw9tnt2bbg1cqug9567cnitwglws3aq4xcm2.png"
+                "id": "TeamId",
+                "name": "TeamName",
+                "picture": "Team Picture Src"
             },
-
             "name": "Match 0",
             "userMetadata": [],
             "gvideo": {
-                "id": "jUNsJivlBFWwT45L6kY3g",
+                "id": "GVideo Id",
                 "__typename": "Video"
             },
-
             "analysis": {
-                "id": "6V6vPyTWPMUKGGv7Rd54sj",
+                "id": "AnalysisId",
                 "__typename": "Analysis"
             },
-
-            "gstartTime": 41,
-            "gendTime": 275,
-
+            "gstartTime": 0,
+            "gendTime": 9999,
             "data": {
                 "deaths": [
                     {
@@ -78,22 +74,22 @@
                     }
                 ],
                 "player_ids": [
-                    6032223375720448,
-                    5864584946909184,
-                    5668638132797440,
-                    6281890172764160,
-                    5702859895341056,
-                    5110622694146048,
-                    5756494043152384,
-                    5644502015934464,
-                    5738472996601856,
-                    5688503502897152,
-                    5725298735185920,
-                    5688602129858560
+                    1000000000000001,
+                    1000000000000002,
+                    1000000000000003,
+                    1000000000000004,
+                    1000000000000005,
+                    1000000000000006,
+                    1000000000000007,
+                    1000000000000008,
+                    1000000000000009,
+                    1000000000000010,
+                    1000000000000011,
+                    1000000000000012,
                 ],
                 "players": [
                     {
-                        "name": "JUKEBOX",
+                        "name": "Player Name",
                         "heroes": [
                             {
                                 "name": "orisa",
@@ -107,18 +103,18 @@
                     }
                 ],
                 "predicted_names": [
-                    "TOXIC",
-                    "JUKEBOX",
-                    "BLANK",
-                    "RADILPICKLE",
-                    "COMETS",
-                    "WORTHY",
-                    "OCTOBER3RD",
-                    "JOLLYEEVEE",
-                    "TESPALEGEND",
-                    "BRIGGZY",
-                    "BSYNC",
-                    "SIMPLISTIC"
+                  "Player 1",
+                  "Player 2",
+                  "Player 3",
+                  "Player 4",
+                  "Player 5",
+                  "Player 6",
+                  "Player 7",
+                  "Player 8",
+                  "Player 9",
+                  "Player 10",
+                  "Player 11",
+                  "Player 12"
                 ],
                 "right_score": [
                     {
@@ -127,8 +123,8 @@
                     }
                 ],
                 "roster_ids": [
-                    5736393993355264,
-                    5700741324341248
+                    2000000000000001,
+                    2000000000000002
                 ],
                 "score_info": {
                     "gamemode": "control",
@@ -438,8 +434,8 @@
                     }
                 ],
                 "teams": {
-                    "blue_team": "6CEclWrvXrbQnV3foqusCy",
-                    "red_team": "48HEHJUrjFee2ygipe3sKf",
+                    "blue_team": "BlueTeamId",
+                    "red_team":  "RedTeamId",
                     "blue_players": null,
                     "red_players": null
                 },
@@ -460,3 +456,16 @@
     ]
 }
 ```
+
+# But what does it all mean?
+Here I'll attempt to define all of the dicts, so you'll understand what each piece of data means. As always you can contact me if you do not understand.
+<br />
+*Note: It may help to Ctrl + F to find specific dicts*
+
+## Matches
+> Type : List
+> Definition : This will contain every Match that you requested within the `InsightsObject.GrabAnalytics()` function.  
+
+## Matches[0]["__typename"]
+> Type : String
+> Definition : This just tells you what type of object this is, in this case it being a `GeneratedOverwatchMatch`
