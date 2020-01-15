@@ -1,5 +1,5 @@
 # What Match statistics look like
-**NOTE: It is highly recommended that you copy and paste this text into a text editor that allows for collapsible code, so you're not overwhelmed by the data.**
+**NOTE: It is highly recommended that you copy and paste the statistic example below into a text editor that allows for collapsible code, so you're not overwhelmed by the data.**
 <br />
 As well as that big thanks to Steve and Denning from Insights who really helped me understand how their system works, and what in the nine hells some of this means.
 ## An Heavily shortened Version of the match statistics
