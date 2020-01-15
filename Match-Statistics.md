@@ -465,43 +465,44 @@ Here I'll attempt to define all of the dicts, so you'll understand what each pie
 
 ## Matches
 > Type : List
-> Definition : This will contain every Match that you requested within the `InsightsObject.GrabAnalytics()` function.  
+> \nDefinition : This will contain every Match that you requested within the `InsightsObject.GrabAnalytics()` function.  
 
 ## Matches[0]["__typename"]
 > Type : String
 > Definition : This just tells you what type of object this is, in this case it being a `GeneratedOverwatchMatch` object
 
 ## Matches[0]["id"]
-> type : string
+> Type : string
 > Definition : This is the Id of the match that you requested.
 
 ## Matches[0]["created"]
-> type : string
-<br>
+> Type : string
 > Definition : This is the date / time of the analysis creation.
 
 ## Matches[0]["owner"]
-> type : Team Object
+> Type : Team Object
 > Definition : This is an object that will inform you from which team this Match came from.
 
 ## Matches[0]["owner"]["__typename"]
-> type : string
+> Type : string
 > Definition : This just tells you what type it is, in this case it being a  `Team` object
 
 ## Matches[0]["owner"]["id"]
-> type : string
+> Type : string
 > Definition : This is the ID of the team that owns this vod.
 
 ## Matches[0]["owner"]["name"]
-> type : string
+> Type : string
 > Definition : This is the name of the team that owns this vod.
 
 ## Matches[0]["owner"]["picture"]
-> type : string
+> Type : string
 > Definition : This is the profile picture of the team that owns this vod
 
 ## Match[0]["name"]
-> type : string
+> Type : string
 > Definition : This is the name of the match
 
 ## Match[0]["userMetadata"]
+> Type : List
+> Definition : ????????????????????????? Ask insight devs
